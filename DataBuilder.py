@@ -41,12 +41,6 @@ class MIMICIV_DataBuilder:
         subject_ids_cohort = df_diagnoses_cohort['subject_id'].unique().tolist()
         return df_diagnoses_cohort, subject_ids_cohort
 
-        #df_diagnoses_cohort: subject_id, hadm_id, seq_num, icd_code, icd_version
-        #note that this diagnoses table is incomplete for [subject_id, hadm_id] as only admissions with recorded IEI diagnoses are included.
-        #therefore, this df_diagnoses_cohort table is not suitable for merging with other tables using the key [subject_id, hadm_id] 
-        #as it will result in missing records for admissions without IEI diagnoses. 
-        #therefore, using key [subject_id] only when merging with other tables to avoid missing records for admissions without IEI diagnoses.
-
     def extract_cohort_diagnoses_hypogam(self, df_icd_IEI_hypogam, subject_ids_cohort):
         icd_codes_cohort = df_icd_IEI_hypogam['ICD-10'].dropna().unique().tolist() + df_icd_IEI_hypogam['ICD-9'].dropna().unique().tolist()
         icd_codes_cohort_strip = [str(code).replace(".", "") for code in icd_codes_cohort]

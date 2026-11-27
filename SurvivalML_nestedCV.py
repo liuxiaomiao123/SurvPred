@@ -1075,10 +1075,6 @@ if __name__ == "__main__":
 
     # []< are not allowed
     df_feature_wide_final.rename(columns = {'Chronic renal failure [CKD]' : 'Chronic renal failure'}, inplace = True)
-    df_feature_wide_final.drop(columns = 'discharge_to_skilled_care', inplace = True)
-    df_feature_wide_final.drop(columns = 'Leukemia', inplace = True)
-    df_feature_wide_final.drop(columns = 'Alcohol dependence or abuse', inplace = True)
-    df_feature_wide_final.drop(columns = cols_drop, inplace = True)
     df_feature_wide_final.rename(columns = {'gcs_total': 'GCS'}, inplace = True)
     df_feature_wide_final.rename(columns = {'CCI': 'CCI score'}, inplace = True)
     df_feature_wide_final.rename(columns = {'age': 'Age'}, inplace = True)
