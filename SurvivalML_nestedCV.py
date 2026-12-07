@@ -1044,16 +1044,9 @@ def parse_arguments():
     parser.add_argument("--path_project", type = str)
     parser.add_argument("--path_save", type = str)
     parser.add_argument("--model_name", type = str)
-    parser.add_argument("--k_outer", type = int)
-    parser.add_argument("--k_outer_rep", type = int, default = None)
     parser.add_argument("--k_inner", type = int)
     parser.add_argument("--k_inner_rep", type = int, default = None)
     parser.add_argument("--seed", type = int)
-    parser.add_argument("--n_deceased_thre", type = int)
-    parser.add_argument("--ci_type", type = int)
-    parser.add_argument("--run_final", type = int)
-    parser.add_argument("--fs_type", type = str)
-    parser.add_argument("--age_type", type = int)
 
     args = parser.parse_args()
     return args
